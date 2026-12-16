@@ -26,7 +26,7 @@
 ## 二、四大核心非平庸发现与技术细节
 
 ### 发现 1（无限直线高温淬火）：Beltrami–Weyl 速度包络内禀曲率与高温光锥相变
-- **淬火协议与隐藏速度曲率**：考虑中心荷 $`c_L = c_R = c`$ 的非手征二维 CFT，$`t \le 0`$ 处于均匀平直热态 $`\rho_0 = e^{-\beta H_0}/\operatorname{Tr}(e^{-\beta H_0})`$，$`t = 0^+`$ 突然淬火至一般 Beltrami–Weyl 洛伦兹度规（面积元 $`dA_g = \frac{1}{2}e^{2\rho}(v+\bar{v})\,dt\,dx`$，$`v+\bar{v}>0`$）：
+- **淬火协议与隐藏速度曲率**：考虑中心荷 $`c_L = c_R = c`$ 的非手征二维 CFT，$`t \le 0`$ 处于均匀平直热态 $`\rho_0 = e^{-\beta H_0}/\mathrm{Tr}(e^{-\beta H_0})`$，$`t = 0^+`$ 突然淬火至一般 Beltrami–Weyl 洛伦兹度规（面积元 $`dA_g = \frac{1}{2}e^{2\rho}(v+\bar{v})\,dt\,dx`$，$`v+\bar{v}>0`$）：
 ```math
 ds^2 = g_{\mu\nu}dx^\mu dx^\nu = e^{2\rho(t,x)}\bigl(dx + v(t,x)\,dt\bigr)\bigl(dx - \bar{v}(t,x)\,dt\bigr).
 ```
@@ -37,7 +37,7 @@ R_{\rho=0}(t,x) = \frac{2}{N_0}\bigl[-\partial_t Z + \partial_x(\beta^x Z) - \pa
 在静态手征对称 $`v(x)=\bar{v}(x)`$ 时退化为 $`R_{\rho=0}(x) = -2v''(x)/v(x)`$；一般 $`\rho \neq 0`$ 时满足 $`R[g] = e^{-2\rho}R_{\rho=0} - 2\Box_{\rho=0}\rho`$。
 - **特征线回溯与精确协变时空雷尼熵**：借助热场双态净化 $`|\mathrm{TFD}_\beta\rangle \in \mathcal{H}_S \otimes \mathcal{H}_{\mathrm{aux}}`$ 取互补半线分割 $`A_0 = (-\infty, x_0)_{C_0}\cup\mathrm{aux}`$ 与 $`A_1 = (x_1, \infty)_{C_1}`$，沿零特征方程 $`(\partial_t - v\partial_x)X^+ = 0`$、$`(\partial_t + \bar{v}\partial_x)X^- = 0`$（初值 $`X^\pm(0,x) = x`$）将度规化为共形规范 $`ds^2 = e^{2\sigma}dX^+\,dX^-`$，其中有效 Weyl 因子为 $`\sigma(t,x) = \rho(t,x) - \frac{1}{2}\ln[(\partial_x X^+)(\partial_x X^-)]`$。结合微分同胚不变的测地固有紫外截断 $`a_0, a_1`$（Estienne–Lin `2501.19014`），得到任意温度与任意光滑背景下的精确协变时空雷尼熵（记 $`K_n \equiv \frac{c}{12}(1 + n^{-1})`$，$`\epsilon_{01} \equiv \epsilon_0 - \epsilon_1 \to 0^+`$）：
 ```math
-S_n^{\mathrm{cov}}(p_0; p_1) = K_n\biggl\{\sigma(p_0) + \sigma(p_1) + \ln\frac{\beta^2}{\pi^2 a_0 a_1} + \operatorname{Log}\sinh\!\frac{\pi(\Delta X^+ + i\epsilon_{01})}{\beta} + \operatorname{Log}\sinh\!\frac{\pi(\Delta X^- - i\epsilon_{01})}{\beta}\biggr\}.
+S_n^{\mathrm{cov}}(p_0; p_1) = K_n\biggl\{\sigma(p_0) + \sigma(p_1) + \ln\frac{\beta^2}{\pi^2 a_0 a_1} + \mathrm{Log}\sinh\!\frac{\pi(\Delta X^+ + i\epsilon_{01})}{\beta} + \mathrm{Log}\sinh\!\frac{\pi(\Delta X^- - i\epsilon_{01})}{\beta}\biggr\}.
 ```
 - **高温流坐标光锥交叉律**：定义流坐标 $`x_{\mathrm{new}} = (X^+ + X^-)/2`$、$`t_{\mathrm{new}} = (X^+ - X^-)/2`$。当 $`\beta \ll |\Delta X^\pm|`$ 时，弯曲光锥外（$`\Delta X^+\Delta X^- > 0`$）遵循实数流空间体积律 $`S_{\mathrm{ST}}^{\mathrm{cov}} \simeq \frac{\pi c}{3\beta}|\Delta x_{\mathrm{new}}|`$；一旦跨入弯曲未来光锥（$`\Delta X^+ > 0 > \Delta X^-`$），领头项切换为流时间线性增长 $`\frac{\pi c}{3\beta}\Delta t_{\mathrm{new}}`$，并伴随精确因果虚部跳变 $`-i\pi c/6`$。
 
@@ -69,20 +69,20 @@ S_n^{\mathrm{Cauchy,(1)}}(p_0; p_1) = \frac{1}{2}\bigl[S_n^{\mathrm{cov}}(p_0; q
 ```
 （当 $`J \neq 0`$ 时包含跨越 $`\partial\mathcal{D}_1`$ 的精确边界脉冲权重，见主文 End Matter 式 (15)）。
   - **内部共形扰动免疫性实证**：在固定边界处为零的内部局部凸起 $`\delta\rho(t,x)`$ 扰动下，曲率项改变而折痕项保持不变，55–235 位高精度检验残差为 $`3.08 \times 10^{-58}`$！
-- **有限 $`N_c`$ 激波平滑与异相位副本相消干涉零点**：当两竞争鞍点虚部相同时，有限 $`N_c`$ 软极小 $`-N_c^{-1}\ln(e^{-N_c S_{\mathrm{I}}} + e^{-N_c S_{\mathrm{II}}})`$ 将尖锐折痕平滑为厚度 $`\mathcal{O}(N_c^{-1})`$ 的 $`\frac{N_c}{4}\operatorname{sech}^2(N_c D/2)`$ 激波层（顶点恰落在相变缝上时满足普适渐近常数 $`N_c|\Delta_{N_c}-\Delta_\infty| \to \ln 2`$）；但当两鞍点因果相位不同（如类时直连 $`J = -\pi/6`$ 竞争类空缠绕 $`J = 0`$）时，未投影复副本和在 $`D=0`$ 上只要满足 $`N_c J \equiv \pi \pmod{2\pi}`$（即 $`N_c \equiv 6 \pmod{12}`$）就会遭遇**精确相消干涉零点**，产生对数支点奇异性。
+- **有限 $`N_c`$ 激波平滑与异相位副本相消干涉零点**：当两竞争鞍点虚部相同时，有限 $`N_c`$ 软极小 $`-N_c^{-1}\ln(e^{-N_c S_{\mathrm{I}}} + e^{-N_c S_{\mathrm{II}}})`$ 将尖锐折痕平滑为厚度 $`\mathcal{O}(N_c^{-1})`$ 的 $`\frac{N_c}{4}\mathrm{sech}^2(N_c D/2)`$ 激波层（顶点恰落在相变缝上时满足普适渐近常数 $`N_c|\Delta_{N_c}-\Delta_\infty| \to \ln 2`$）；但当两鞍点因果相位不同（如类时直连 $`J = -\pi/6`$ 竞争类空缠绕 $`J = 0`$）时，未投影复副本和在 $`D=0`$ 上只要满足 $`N_c J \equiv \pi \pmod{2\pi}`$（即 $`N_c \equiv 6 \pmod{12}`$）就会遭遇**精确相消干涉零点**，产生对数支点奇异性。
 - **周期圆柱四类全局同调鞍点与四点虚部坍缩**：圆周双区间全息 RT 曲面由四类非交叉全局同调类竞争（含正反视界绕数精确抵消为零视界惩罚的外间隙连通鞍点 H，见 Ben-Ami–Carmi–Sonnenschein `1409.6305`）；高温双区间跨越临界时刻 $`t_* \simeq 1.5725`$ 从连通 $`t`$ 道（$`14|23`$）切换至非连通 $`s`$ 道（$`12|34`$）时，不仅产生 $`\mathcal{O}(c/\beta)`$ 实部斜率折痕，更使因果虚部从 $`-\pi c/3`$ 瞬间坍缩至 $`0`$。
 
 ### 发现 4（跨切片双区间 CFT 二分性）：不等时打破 $`\eta_{\mathrm{Lut}} = 1`$ 自对偶玻色—费米简并与时空互信息几何恢复
-- **四点外尔协变分解**：对于 $`A_0 = [x_{0L}, x_{0R}] \subset C_0`$（端点 $`p_1, p_2`$）与 $`A_1 = [x_{1L}, x_{1R}] \subset C_1`$（端点 $`p_3, p_4`$），定义调节热弦长 $`s_{jk}^\pm = \frac{\beta}{\pi}\sinh[\frac{\pi}{\beta}(X_j^\pm - X_k^\pm + i\sigma_{jk}^\pm\epsilon_{01})]`$ 与独立洛伦兹手征交比 $`\eta^\pm = (s_{21}^\pm s_{43}^\pm)/(s_{31}^\pm s_{42}^\pm)`$，四点协变熵分解为单区间边缘熵减去紫外有限且严格外尔不变的时空互信息 $`I_n(A_0 : A_1) = (n-1)^{-1}\operatorname{Log}\mathcal{G}_n(\eta^+, \eta^-)`$：
+- **四点外尔协变分解**：对于 $`A_0 = [x_{0L}, x_{0R}] \subset C_0`$（端点 $`p_1, p_2`$）与 $`A_1 = [x_{1L}, x_{1R}] \subset C_1`$（端点 $`p_3, p_4`$），定义调节热弦长 $`s_{jk}^\pm = \frac{\beta}{\pi}\sinh[\frac{\pi}{\beta}(X_j^\pm - X_k^\pm + i\sigma_{jk}^\pm\epsilon_{01})]`$ 与独立洛伦兹手征交比 $`\eta^\pm = (s_{21}^\pm s_{43}^\pm)/(s_{31}^\pm s_{42}^\pm)`$，四点协变熵分解为单区间边缘熵减去紫外有限且严格外尔不变的时空互信息 $`I_n(A_0 : A_1) = (n-1)^{-1}\mathrm{Log}\mathcal{G}_n(\eta^+, \eta^-)`$：
 ```math
 S_n^{\mathrm{4pt,cov}}(A_0 \cup A_1) = S_n^{\mathrm{cov}}(A_0) + S_n^{\mathrm{cov}}(A_1) - I_n(\eta^+, \eta^-), \qquad \Delta S_n^{\mathrm{4pt,rec,(1)}}(p_4; C_0) = \frac{K_n}{4}\int_{\mathcal{D}_4} R[g]\,dA_g + \Delta_\times^{(n)},
 ```
-其中 $`\Delta_\times^{(n)} = -\frac{1}{n-1}\int_{\mathcal{D}_4} du\,dv\,\partial_u\partial_v\operatorname{Log}\mathcal{G}_n(\eta^+(u), \eta^-(v))`$ 完全独立于共形因子 $`\rho(t,x)`$。
+其中 $`\Delta_\times^{(n)} = -\frac{1}{n-1}\int_{\mathcal{D}_4} du\,dv\,\partial_u\partial_v\mathrm{Log}\mathcal{G}_n(\eta^+(u), \eta^-(v))`$ 完全独立于共形因子 $`\rho(t,x)`$。
 - **自由狄拉克费米子 vs 紧致化玻色子的鲜明二分性**：
   1. **$`c=1`$ 自由无质量狄拉克费米子**：$`\mathcal{G}_n^{\mathrm{Dirac}}(\eta^+, \eta^-) = [(1-\eta^+)(1-\eta^-)]^{-2h_n}`$ 对一切 $`n`$ 手征因子化，故 $`\Delta_\times^{(n),\mathrm{Dirac}} \equiv 0`$（数值残差 $`\le 1.32 \times 10^{-50}`$），且虚部形成精确量子化光锥台阶 $`\mathrm{Im}\,S_n^{\mathrm{4pt}}/(\pi K_n) = T_{31}+T_{42}-T_{41}-T_{32} \in \{0, \pm 1, +2\}`$。
   2. **$`c=1`$ 紧致化自由玻色子（$`n=2`$）**：双副本环面配分函数给出左右手征维数的正定连通协方差（严格满足 T 对偶 $`\eta_{\mathrm{Lut}} \leftrightarrow \eta_{\mathrm{Lut}}^{-1}`$，数值对拍残差 $`1.17 \times 10^{-59}`$）：
 ```math
-\frac{\partial^2\ln\mathcal{G}_2(\eta^+, \eta^-; \eta_{\mathrm{Lut}})}{\partial\eta^+\,\partial\eta^-} = \frac{\pi^4\,\operatorname{Cov}_{(q_+, q_-)}(p_L^2, p_R^2)}{16\,\eta^+(1-\eta^+)\eta^-(1-\eta^-)K(\eta^+)^2 K(\eta^-)^2} > 0 \qquad (\forall\,\eta_{\mathrm{Lut}} > 0).
+\frac{\partial^2\ln\mathcal{G}_2(\eta^+, \eta^-; \eta_{\mathrm{Lut}})}{\partial\eta^+\,\partial\eta^-} = \frac{\pi^4\,\mathrm{Cov}_{(q_+, q_-)}(p_L^2, p_R^2)}{16\,\eta^+(1-\eta^+)\eta^-(1-\eta^-)K(\eta^+)^2 K(\eta^-)^2} > 0 \qquad (\forall\,\eta_{\mathrm{Lut}} > 0).
 ```
   3. **自对偶半径 $`\eta_{\mathrm{Lut}} = 1`$ 的非对角闭式定律与破简并效应**：记 $`\mathcal{G}_2(\eta^+,\eta^-;1) = [(1-\eta^+)(1-\eta^-)]^{-1/8}\mathcal{F}_2(\eta^+,\eta^-;1)`$，通过晶格奇偶拆分与 Jacobi $`\theta`$ 倍角恒等式严格导出：
 ```math

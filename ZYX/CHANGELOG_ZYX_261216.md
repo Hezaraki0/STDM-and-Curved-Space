@@ -42,7 +42,7 @@
 | 文件路径 | 大小 | SHA-256 (前 12 位) | 内容与用途 |
 |---|---:|---|---|
 | `ZYX/CHANGELOG_ZYX_261216.md` | — | *(本文件)* | 文件更新日志、全量目录清点与后续更新登记模板 |
-| `ZYX/README_HUMAN_ZYX_261216.md` | 20.2 KB | `3067ecf67dd1` | 面向人类读者的中文完整导读（故事脉络、四大发现、公式与技术复现） |
+| `ZYX/README_HUMAN_ZYX_261216.md` | 20.1 KB | `f8c46b4a9571` | 面向人类读者的中文完整导读（故事脉络、四大发现、公式与技术复现） |
 | `ZYX/animation/stdm_curved_space_explainer_ZYX_261216.mp4` | 23.56 MB | `d78d02081a2a` | 1080p 30fps 中文神经语音讲解动画（5分26秒，H.264 + 44.1 kHz AAC，逐句同步字幕） |
 | `ZYX/code_mathematica/derive_circle_4pt_ZYX_261216.wl` | 21.3 KB | `0c1a160fb1a5` | Mathematica (Wolfram 14.3)：Stage II 分片 Stokes 折痕边界势与自对偶玻色子环面恒等式证明（77/77 通过） |
 | `ZYX/code_mathematica/derive_quench_stdm_ZYX_261216.wl` | 18.8 KB | `fe81a197b39e` | Mathematica (Wolfram 14.3)：Stage I Beltrami–Weyl 曲率、-2□σ=R 与极点速度约化符号证明（64/64 通过） |
