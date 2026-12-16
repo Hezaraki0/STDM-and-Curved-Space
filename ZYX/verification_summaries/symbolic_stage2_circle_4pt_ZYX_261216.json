@@ -1,0 +1,294 @@
+{
+	"version":"14.3.0 for Mac OS X ARM (64-bit) (July 8, 2025)",
+	"pass":true,
+	"test_count":77,
+	"checks":{
+		"weight":true,
+		"covariant_Stokes":true,
+		"proper_Cauchy_flux":true,
+		"two_null_edges":true,
+		"bulk_only":true,
+		"BTZ_separation":true,
+		"BTZ_threshold_polynomial":true,
+		"chiral_gap_primitive":true,
+		"raw_delta_prime":true,
+		"slope_plus_phase_divergence":true,
+		"coarea_to_potential":true,
+		"d_gap_on_seam":true,
+		"covariant_line_density":true,
+		"boundary_IBP":true,
+		"base_flux_including_jump":true,
+		"crossing_v=V":true,
+		"crossing_u=U":true,
+		"crossing_u=v":true,
+		"segment_v=V_to_v=V":true,
+		"segment_v=V_to_u=U":true,
+		"segment_v=V_to_u=v":true,
+		"segment_u=U_to_v=V":true,
+		"segment_u=U_to_u=U":true,
+		"segment_u=U_to_u=v":true,
+		"segment_u=v_to_v=V":true,
+		"segment_u=v_to_u=U":true,
+		"segment_u=v_to_u=v":true,
+		"toy_complex_Stokes":true,
+		"logsum_shift":true,
+		"logsum_kernel":true,
+		"kernel_primitive":true,
+		"kernel_mass":true,
+		"scaled_absolute_moment":true,
+		"complex_zero_counterexample":true,
+		"general_wave":true,
+		"Weyl_invariant_density":true,
+		"Weyl_shift_after_subtraction":true,
+		"compensation":true,
+		"two_endpoint_separability":true,
+		"sequential_reconstruction":true,
+		"Cauchy_two_chiral_arguments_-1":true,
+		"Cauchy_two_chiral_arguments_1":true,
+		"double_endpoint_Stokes":true,
+		"marginal_crease_survives":true,
+		"thermal_Pluecker":true,
+		"plane_map":true,
+		"Dirac_factorization":true,
+		"Dirac_coefficient":true,
+		"Wightman_chord_side":true,
+		"Dirac_signed_plateau_example":true,
+		"disjoint_limits":true,
+		"pairing_ratios":true,
+		"lattice_diagonal_and_spin":true,
+		"T_duality":true,
+		"nome_derivative_mod_Legendre":true,
+		"MAP_modular_S":true,
+		"MAP_Dirac_normalization":true,
+		"mixed_as_covariance":true,
+		"parity_split":true,
+		"duplication_trigonometric_reduction":true,
+		"selfdual_diagonal_value":true,
+		"selfdual_nonzero_mixed":true,
+		"diagonal_leading_r=1":true,
+		"diagonal_leading_r=1\/2":true,
+		"diagonal_leading_r=2":true,
+		"diagonal_leading_r=3":true,
+		"small_selfdual":true,
+		"lattice_{1\/2, 1\/2, 1\/2}":true,
+		"lattice_{1\/3, 3\/5, 1\/2}":true,
+		"lattice_{1\/2, 1\/2, 1}":true,
+		"lattice_{1\/3, 3\/5, 1}":true,
+		"lattice_{1\/2, 1\/2, 2}":true,
+		"lattice_{1\/3, 3\/5, 2}":true,
+		"lattice_{1\/2, 1\/2, 3}":true,
+		"lattice_{1\/3, 3\/5, 3}":true,
+		"lattice_{1\/3 + I\/100, 3\/5 - I\/200, 1}":true,
+		"all_theta_samples":true
+	},
+	"failures":{},
+	"formulae":{
+		"area":"E^(2*sigma[u, v])\/2",
+		"R":"(-8*Derivative[1, 1][sigma][u, v])\/E^(2*sigma[u, v])",
+		"bulk_2form_coefficient":"-1\/12*(c*(1 + n)*Derivative[1, 1][sigma][u, v])\/n",
+		"Stokes_one_form_components":"{Derivative[1, 0][phi][u, v]\/2, -1\/2*Derivative[0, 1][phi][u, v]}",
+		"BTZ_equal_time_gap":"(c*((len*Pi)\/beta + Log[Sinh[(Pi*(len - u))\/beta]] - Log[Sinh[(Pi*u)\/beta]]))\/6 + (c*((len*Pi)\/beta + Log[Sinh[(Pi*(len - v))\/beta]] - Log[Sinh[(Pi*v)\/beta]]))\/6",
+		"BTZ_threshold_equal_chiral_gaps":"(beta*Log[(1 + E^((2*len*Pi)\/beta))\/2])\/(2*Pi)",
+		"seam_density_dd_is_delta_ddp_is_delta_prime":"dd*Derivative[1][f][u]*Derivative[1][g][v] + I*ddp*j[u]*Derivative[1][f][u]*Derivative[1][g][v] + I*ddp*k[v]*Derivative[1][f][u]*Derivative[1][g][v] + I*dd*Derivative[1][g][v]*Derivative[1][j][u] + I*dd*Derivative[1][f][u]*Derivative[1][k][v]",
+		"phase_boundary_one_form":"{(-1\/2*I)*(j[u] + k[v])*Derivative[1][f][u], (I\/2)*(j[u] + k[v])*Derivative[1][g][v]}",
+		"boundary_v=V":"(((f[u] - g[v] + I*(j[u] - k[v]))*Derivative[1][f][u])\/2 - (I\/2)*(j[u] + k[v])*Derivative[1][f][u])\/Abs[Derivative[1][f][u]]",
+		"boundary_u=U":"(((f[u] - g[v] + I*(j[u] - k[v]))*Derivative[1][g][v])\/2 + (I\/2)*(j[u] + k[v])*Derivative[1][g][v])\/Abs[Derivative[1][g][v]]",
+		"boundary_u=v":"(((f[u] - g[v] + I*(j[u] - k[v]))*(-Derivative[1][f][u] - Derivative[1][g][v]))\/2 + (I\/2)*(j[u] + k[v])*(Derivative[1][f][u] - Derivative[1][g][v]))\/Abs[-Derivative[1][f][u] - Derivative[1][g][v]]",
+		"CCW_crossing_weight":"((I\/2)*(j[u] + k[v])*(-(a*Derivative[1][f][u]) + b*Derivative[1][g][v]) + ((f[u] - g[v] + I*(j[u] - k[v]))*(a*Derivative[1][f][u] + b*Derivative[1][g][v]))\/2)\/Abs[a*Derivative[1][f][u] + b*Derivative[1][g][v]]",
+		"directed_complex_potential":"(f[u] - g[v] + I*(j[u] - k[v]))\/2",
+		"toy_D_equals_u_minus_v_minus_d":"bot + d - I*j0 - top",
+		"smooth_additional_density":"(rN*Sech[(rN*(f[u] + g[v] + I*(j[u] + k[v])))\/2]^2*(Derivative[1][f][u] + I*Derivative[1][j][u])*(Derivative[1][g][v] + I*Derivative[1][k][v]))\/4",
+		"real_smoothing_first_absolute_moment":"(2*Log[2])\/rN",
+		"real_soft_min_uniform_error_bound":"Log[2]\/rN",
+		"4pt_wave":"(4*(-((Derivative[1][etaM][v]*Derivative[1][etaP][u]*Derivative[1, 1][lg][etaP[u], etaM[v]])\/(-1 + n)) + (c*(1 + n)*Derivative[1, 1][sigma][u, v])\/(12*n)))\/E^(2*sigma[u, v])",
+		"4pt_integrated_excess_density":"(Derivative[1][etaM][v]*Derivative[1][etaP][u]*Derivative[1, 1][lg][etaP[u], etaM[v]])\/(-1 + n)",
+		"compensated_both_endpoints":"(c*(curvArea3 + curvArea4)*(1 + n))\/(48*n)",
+		"Dirac_ImS_over_PiK":"chi31 - chi32 - chi41 + chi42",
+		"equal_length_cross_ratio":"Csch[z]^2*Sinh[ell]^2",
+		"I_14_23_chiral_before_selection":"(c*(-Log[1 - eta] + Log[eta]))\/6",
+		"I_13_24_chiral_before_selection":"(c*Log[eta])\/6",
+		"log_nome":"-((Pi*EllipticK[1 - x])\/EllipticK[x])",
+		"lattice_weight":"E^((lqM*(m\/Sqrt[r] - Sqrt[r]*w)^2)\/2 + (lqP*(m\/Sqrt[r] + Sqrt[r]*w)^2)\/2)",
+		"mixed_log_G2":"((meanLR - meanL*meanR)*Pi^4)\/(16*(1 - x)*x*(1 - y)*y*EllipticK[x]^2*EllipticK[y]^2)",
+		"G2":"f2[x, y, r]\/((1 - x)*(1 - y))^(1\/8)",
+		"F2_r1":"Cos[(ArcSin[Sqrt[x]] - ArcSin[Sqrt[y]])\/2]",
+		"mixed_r1":"1\/(8*Sqrt[(-1 + x)*x*(-1 + y)*y]*(1 + Cos[ArcSin[Sqrt[x]] - ArcSin[Sqrt[y]]]))",
+		"mixed_r1_at_half":"1\/4",
+		"diagonal_F2_t_series_r=1":"1",
+		"diagonal_F2_t_series_r=1\/2":"SeriesData[t, 0, {1, 0, 0, 2, 0, 0, -4}, 0, 7, 1]",
+		"diagonal_F2_t_series_r=2":"SeriesData[t, 0, {1, 0, 0, 2, 0, 0, -4}, 0, 7, 1]",
+		"diagonal_F2_t_series_r=3":"SeriesData[t, 0, {1, 0, 2, 0, 0, 0, -4}, 0, 7, 1]",
+		"off_diagonal_leading_r_not_1":"1 + 2^(1 - 4*Min[r^(-1), r])*(x*y)^(Min[r^(-1), r]\/2)"
+	},
+	"theta_precision":90,
+	"theta_samples_x_y_r":{
+		"{1\/2, 1\/2, 1\/2}":{
+			"F2":{
+				"real":"1.2071067811865475244008443621048490392848359376885",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.14644660940672623779957781894757548035758203115576",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"CCT_real_scalar":"0.e-89"
+			}
+		},
+		"{1\/3, 3\/5, 1\/2}":{
+			"F2":{
+				"real":"1.1936742644512952347031174758196065187940421278054",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.16502765682672268498929896114738006028969395934903",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89"
+			}
+		},
+		"{1\/2, 1\/2, 1}":{
+			"F2":{
+				"real":"1.0000000000000000000000000000000000000000000000000",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.25000000000000000000000000000000000000000000000000",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"CCT_real_scalar":"0.e-89",
+				"selfdual_value_and_mixed":"0.e-89"
+			}
+		},
+		"{1\/3, 3\/5, 1}":{
+			"F2":{
+				"real":"0.99086108385441200317558298382652386269345160869643",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.27564816758451035617809050034613865109657121866955",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"selfdual_value_and_mixed":"0.e-89"
+			}
+		},
+		"{1\/2, 1\/2, 2}":{
+			"F2":{
+				"real":"1.2071067811865475244008443621048490392848359376885",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.14644660940672623779957781894757548035758203115576",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"CCT_real_scalar":"0.e-89"
+			}
+		},
+		"{1\/3, 3\/5, 2}":{
+			"F2":{
+				"real":"1.1936742644512952347031174758196065187940421278054",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.16502765682672268498929896114738006028969395934903",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89"
+			}
+		},
+		"{1\/2, 1\/2, 3}":{
+			"F2":{
+				"real":"1.4678898250138705587178878253361993763197457026030",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.10911675639654192150304959350065248521586725042338",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"1.761748738976884045243609477e-62",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"CCT_real_scalar":"0.e-89"
+			}
+		},
+		"{1\/3, 3\/5, 3}":{
+			"F2":{
+				"real":"1.4509023417201186224752571468640907558776550053679",
+				"imag":"0"
+			},
+			"dxy_log_G2":{
+				"real":"0.12244933013377884112479505523851732888792045619384",
+				"imag":"0"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"8.239525522166607701801775e-65",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-89",
+				"theta3_squared_minus_hypergeometric":"0.e-89"
+			}
+		},
+		"{1\/3 + I\/100, 3\/5 - I\/200, 1}":{
+			"F2":{
+				"real":"0.99089468655767777640664145923431936567111402544756",
+				"imag":"0.0010592670053827326028297485044733986976417422348903"
+			},
+			"dxy_log_G2":{
+				"real":"0.27551721705497697483537291668585931450858073080721",
+				"imag":"-0.0032284296822608021869055376351135649702639875622500"
+			},
+			"absolute_errors":{
+				"cutoff_11_to_16":"0.e-89",
+				"cutoff_14_to_16":"0.e-89",
+				"S_transformation":"0.e-88",
+				"theta3_squared_minus_hypergeometric":"0.e-89",
+				"selfdual_value_and_mixed":"0.e-89"
+			}
+		}
+	},
+	"scope":{
+		"orientation":"u=X+, v=X-. Boundary (V,V)->(U,V)->(U,U)->(V,V). Positive du dv. The base flux integral includes the distributional derivative of the selected complex branch.",
+		"line":"Use S=A+H(-D)(D+iJ), D=f(u)+g(v), J=j(u)+k(v). Add the directed potential at each positive D crossing and subtract it at each negative crossing. Add i J\/2 times the listed boundary coefficient there. Smooth transverse arcs may be subdivided. A cut through an arc contributes the lifted jump to the primitive. Assume no tangency, vertex, tie region, or coincident lightcone on the clipping boundary.",
+		"line_orientation":"Equivalently orient a seam with tangent (D_v,-D_u) and take the exit minus entry potential. The phase boundary one-form is multiplied by DiracDelta(D).",
+		"smooth":"Real gap or factored common phase, regular transverse level. By coarea the extra integral averages the weighted level integral against the normalized sech^2 kernel. A locally Lipschitz level integral has error bounded by its Lipschitz constant times 2 log(2)\/rN plus exponential tails. A complex phase mismatch can cause zeros or lose the jump. At J=pi odd rN has an exact zero, even rN gives a real logarithm. The large parameter c(n-1) multiplies S\/c. A fixed-c replica limit alone does not select a minimum.",
+		"marginals":"Compensation is algebraic on the same sheet with matched UV cutoffs. The remaining marginal entropies give pure curvature when each has chiral smooth nonlocal terms. A torus marginal or a switching single interval can leave a source.",
+		"holography":"For twist, anti-twist, twist, anti-twist, eta\/(1-eta) pairs (14)(23). (13)(24) would yield eta. Both are conditional comparisons. Two-time min Re and a winding prescription require additional physical assumptions.",
+		"Dirac":"chi_jk is 1 for a future timelike cross pair and 0 outside. On the specified (+i eps,-i eps) sheet the signed combination can be positive. The coincident equal-length limit diverges as inverse squared separation while adjacency gives eta=1.",
+		"scalar":"One compact real scalar. x=eta+, y=eta-, r=eta_Lut. The diagonal result F2(x,x;1)=1 does not constrain the independent mixed derivative to vanish. Small-ratio expansions assume fixed x\/y>0 and q=t^6=x\/16+O(x^2) on the diagonal. In the covariance L,R denote squared momenta. Numerical lattice tests are local on the sheet continued from 0<x,y<1. Errors formatted as 0.e-N are indistinguishable from zero at the indicated absolute precision.",
+		"references":[
+			"https:\/\/arxiv.org\/pdf\/0905.2069#page=13 (61),(62) and (67)",
+			"https:\/\/arxiv.org\/pdf\/1209.2428#page=16 (3.11)-(3.12) and App. C (C.3)",
+			"https:\/\/arxiv.org\/abs\/2502.12240v2 (40), x_MAP=1-eta",
+			"https:\/\/arxiv.org\/abs\/2508.05158v1 Appendix A, distinct timelike ordering",
+			"https:\/\/arxiv.org\/abs\/2612.12873v1 (3.56),(3.62), equal-time only"
+		]
+	}
+}

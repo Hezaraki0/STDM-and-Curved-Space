@@ -1,0 +1,111 @@
+\documentclass[aps,prl,onecolumn,superscriptaddress,notitlepage,amsmath,amssymb,11pt]{revtex4-2}
+
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\Cov}{Cov}
+
+\renewcommand{\thesection}{S\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\begin{document}
+
+\title{Supplemental Material for ``Distilling Spacetime Curvature from High-Temperature Quenches via Spacetime Density Matrices''}
+
+% TODO: replace author, affiliation, and email metadata.
+\author{A. Uthor}
+\email{author@example.edu}
+\affiliation{Institution, Address, Country}
+
+\date{\today}
+
+\maketitle
+
+In this Supplemental Material, we present the thermofield-double replica reduction for half-line spacetime density matrices, the two-endpoint and sequential Cauchy reconstruction theorems, finite-$N_c$ seam-smoothing bounds and complex replica interference criteria, the global four-phase homology structure on a periodic BTZ cylinder, signed four-light-cone causal plateaus for free Dirac fermions, and the explicit quench geometries plotted in the main Letter.
+
+\section{Thermofield-Double Half-Line Replica Reduction and Double-Diamond Reconstruction}
+\label{sec:sm-tfd}
+
+On the infinite thermal line, a mixed thermal density matrix $\rho_0 = e^{-\beta H_0}/Z_0$ assigns divergent volume-law entropy to the complement $(-\infty, x_0)\cup(x_1, \infty)$ of a finite interval. To formulate a well-defined two-point half-line spacetime density matrix without infrared ambiguity, we purify $\rho_0$ via the thermofield-double state $|\mathrm{TFD}_\beta\rangle \in \mathcal{H}_S \otimes \mathcal{H}_{\mathrm{aux}}$ satisfying $\Tr_{\mathrm{aux}}|\mathrm{TFD}_\beta\rangle\langle\mathrm{TFD}_\beta| = \rho_0$, with post-quench time evolution $U_{\mathrm{tot}}(t,0) = U(t,0) \otimes I_{\mathrm{aux}}$ acting solely on $\mathcal{H}_S$. Let $P_R$ denote the cyclic $n$-replica permutation operator on a subsystem $R$. Choosing $A_0 = (-\infty, x_0)_{C_0} \cup \mathrm{aux}$ at $t=t_0 \ge 0^+$ and $A_1 = (x_1, \infty)_{C_1}$ at $t=t_1 \ge t_0$, one may factorize $P_{A_0} = P_{\mathrm{all}}\,P_{R_0}^{-1}$, where $R_0 = (x_0, \infty)_{C_0}$ is the physical right half-line and $P_{\mathrm{all}}$ permutes all replicas of $\mathcal{H}_S\otimes\mathcal{H}_{\mathrm{aux}}$. Since $P_{\mathrm{all}}$ commutes with $U_{\mathrm{tot}}^{\otimes n}$ and leaves $|\mathrm{TFD}_\beta\rangle^{\otimes n}$ invariant, the ordered moment reduces directly to a trace in the physical thermal state~\cite{Guo:2025dtq,Guo:2026qsc}:
+\begin{equation}
+M_n(p_0; p_1) = \tr\bigl(T_{A_0 A_1}^n\bigr) = \bigl\langle \mathrm{TFD}_\beta^{\otimes n} \big| P_{A_0}(t_0)\,P_{A_1}(t_1) \big| \mathrm{TFD}_\beta^{\otimes n} \bigr\rangle = \Tr_{\mathcal{H}_S^{\otimes n}}\!\Bigl[\rho_0^{\otimes n}\,P_{R_0}(t_0)^{-1}\,P_{A_1}(t_1)\Bigr].
+\label{eq:sm-tfd-reduction}
+\end{equation}
+Along $( \max(x_0, x_1), +\infty )$ at infinity, the inverse cyclic cut $P_{R_0}^{-1}$ and forward cyclic cut $P_{A_1}$ cancel asymptotically, leaving an anti-twist primary $\tilde{\sigma}_n^{[g]}(p_0)$ and a twist primary $\sigma_n^{[g]}(p_1)$. Under Heisenberg evolution in the Beltrami--Weyl metric, the Weyl-invariant dressed twist fields $\tilde{\mathcal{O}}_n = e^{\Delta_n\sigma}\mathcal{O}_n^{[g]}$ transform with chiral Jacobians $(\partial_x X^+)^{h_n}(\partial_x X^-)^{h_n}$ ($2h_n = \Delta_n$)~\cite{Miyata:2026euo}. Expressing the physical correlator at fixed proper geodesic UV cutoffs $a_0, a_1$ and mapping the initial thermal cylinder to the thermal plane via $Z^\pm = e^{2\pi X^\pm/\beta}$ yields Eq.~(4) of the main Letter.
+
+When both post-quench endpoints $p_0 = (t_0, x_0)$ and $p_1 = (t_1, x_1)$ ($0^+ < t_0 < t_1$) are projected back to the quench surface $C_{0^+}$ ($t = 0^+$, where $X^\pm(0^+, y) = y$), let $\mathcal{D}_i \equiv \mathcal{D}(p_i; C_{0^+})$ denote the past causal diamond of $p_i$ with base interval $[x_{i,-}, x_{i,+}] \subset C_{0^+}$ ($i=0,1$), and let $\mathcal{C}_i$ denote the single-slot covariant Cauchy operator on $C_{0^+}$:
+\begin{equation}
+\mathcal{C}_i[\Phi](p_i) = \frac{1}{2}\bigl[\Phi(q_{i,-}) + \Phi(q_{i,+})\bigr] + \frac{1}{2}\int_{x_{i,-}}^{x_{i,+}} dy_i\sqrt{\gamma_{C_{0^+}}(y_i)}\,n^\mu\partial_\mu^{(q_i)}\Phi(q_i)\Big|_{q_i=(0^+, y_i)}.
+\label{eq:sm-slot-cauchy}
+\end{equation}
+Defining the double-endpoint Cauchy reconstruction functional $S_n^{\mathrm{Cauchy,(2)}}(p_0; p_1) \equiv (\mathcal{C}_0 \otimes \mathcal{C}_1)[S_n^{\mathrm{cov}}](p_0; p_1)$—which consists of four corner evaluations on $C_{0^+}\times C_{0^+}$, four single-slot normal-flux integrals, and one mixed normal-flux integral over $[x_{0,-}, x_{0,+}]\times[x_{1,-}, x_{1,+}]$ with kernel $-K_n(\pi/\beta)^2\sum_{\chi=\pm}\operatorname{csch}^2[\pi(y_1 - y_0 + i\chi\epsilon_{01})/\beta]$—we exploit the operator identity $I - \mathcal{C}_0\mathcal{C}_1 = (I - \mathcal{C}_0) + \mathcal{C}_0(I - \mathcal{C}_1)$. At finite $\epsilon_{01} \in (0, \beta/2)$, both chiral thermal terms in $S_n^{\mathrm{cov}}$ are annihilated by $(I - \mathcal{C}_1)$ and $(I - \mathcal{C}_0)$ alike. Meanwhile, $(I - \mathcal{C}_1)[K_n\sigma(p_1)] = \frac{K_n}{4}\int_{\mathcal{D}_1} R[g]\,dA_g$ is independent of $p_0$, and since $\mathcal{C}_0[1] = 1$, acting with $\mathcal{C}_0$ preserves it unchanged. Adding $(I - \mathcal{C}_0)[K_n\sigma(p_0)]$ proves the additive double-diamond curvature law
+\begin{align}
+\Delta S_n^{\mathrm{rec,(2)}}(p_0; p_1) &\equiv \lim_{\epsilon_{01}\to 0^+}\Bigl[S_n^{\mathrm{cov}}(p_0; p_1) - S_n^{\mathrm{Cauchy,(2)}}(p_0; p_1)\Bigr] \nonumber\\
+&= \frac{c}{48}\left(1 + \frac{1}{n}\right)\left(\int_{\mathcal{D}(p_0; C_{0^+})} + \int_{\mathcal{D}(p_1; C_{0^+})}\right) R[g]\,dA_g,
+\label{eq:sm-double-diamond}
+\end{align}
+counting any overlapping area between $\mathcal{D}_0$ and $\mathcal{D}_1$ with multiplicity two. By the same bilocal factorization, applying $(\mathcal{C}_3\otimes\mathcal{C}_4)$ simultaneously to both late-slice endpoints $(p_3, p_4)$ of the compensated four-point combination $S_n^{\mathrm{4pt,cov}}(A_0\cup A_1) + I_n(A_0 : A_1)$ extracts $\frac{K_n}{4}(\int_{\mathcal{D}(p_3; C_0)} + \int_{\mathcal{D}(p_4; C_0)}) R[g]\,dA_g$ whenever the marginal single-interval entropies remain smooth.
+
+\section{Finite-\texorpdfstring{$N_c$}{Nc} Seam Smoothing and Complex Replica Interference}
+\label{sec:sm-smoothing}
+
+Consider two competing holographic saddles $S_{\mathrm{I}}$ and $S_{\mathrm{II}} = S_{\mathrm{I}} + \delta S$ sharing identical Weyl factors. When their imaginary parts coincide ($J = 0$, so $\delta S = D(u,v) = f(u) + g(v)$ is real), the finite-$N_c$ replica-inspired soft minimum
+\begin{equation}
+S_{\mathrm{soft}}^{(N_c)}(u,v) = -\frac{1}{N_c}\ln\!\Bigl(e^{-N_c S_{\mathrm{I}}(u,v)} + e^{-N_c S_{\mathrm{II}}(u,v)}\Bigr) = S_{\mathrm{I}}(u,v) - \frac{1}{N_c}\ln\bigl(1 + e^{-N_c D(u,v)}\bigr),
+\label{eq:sm-soft-min}
+\end{equation}
+with large parameter $N_c > 0$ [corresponding to $c(n-1)$ when normalizing $S/c$], satisfies
+\begin{equation}
+-\partial_u\partial_v S_{\mathrm{soft}}^{(N_c)} = -\partial_u\partial_v S_{\mathrm{I}} + \mathcal{K}_{N_c}\bigl(D(u,v)\bigr)\,f'(u)g'(v), \qquad \mathcal{K}_{N_c}(D) = \frac{N_c}{4}\operatorname{sech}^2\!\left(\frac{N_c D}{2}\right).
+\label{eq:sm-sech-kernel}
+\end{equation}
+Since $\int_{-\infty}^{\infty}\mathcal{K}_{N_c}(D)\,dD = 1$ and $\int_{-\infty}^{\infty}|D|\,\mathcal{K}_{N_c}(D)\,dD = 2\ln 2 / N_c$, applying the coarea formula across level sets of $D$ shows that whenever the weighted level-set integral $\mathcal{L}(z) = \int_{\{D=z\}\cap\mathcal{D}_1} dP_{\mathrm{Re}}$ is locally Lipschitz near $z=0$ and $\partial\mathcal{D}_1$ stays bounded away from $D=0$, the smoothed seam integral approaches the sharp seam potential within $\mathrm{Lip}(\mathcal{L})\,2\ln 2 / N_c$ (up to $\mathcal{O}(e^{-N_c|D|})$ boundary-tail corrections away from $\partial\mathcal{D}_1$); if the apex $p_1$ lies directly on the seam $D(p_1) = 0$, the uniform soft-minimum offset at the apex fixes the leading asymptotic scaling $N_c|\Delta_{N_c} - \Delta_\infty| \to \ln 2$ (per unit $S/c$).
+
+By contrast, when the two saddles carry distinct causal phases ($J \neq 0$), the unprojected sum $e^{-N_c S_{\mathrm{I}}} + e^{-N_c S_{\mathrm{II}}} = e^{-N_c S_{\mathrm{I}}}(1 + e^{-N_c D - i N_c J})$ develops exact zeros on the equal-real-part locus $D = 0$ whenever $N_c J \equiv \pi \pmod{2\pi}$. For example, when a timelike direct saddle ($J_{\mathrm{dir}} = -\pi/6$ per unit $c$) competes with a spacelike wrapped saddle ($J_{\mathrm{wrap}} = 0$), destructive interference occurs at $D = 0$ for $N_c \equiv 6 \pmod{12}$, creating logarithmic branch singularities that obstruct naive complex soft-minimum smoothing.
+
+\section{Global Homology Classes and Marginal Seams on the Periodic BTZ Cylinder}
+\label{sec:sm-circle-homology}
+
+For two disjoint intervals of spatial lengths $\ell_1, \ell_2$ separated by inner and outer gaps $\ell_{\mathrm{in}}, \ell_{\mathrm{out}}$ ($\ell_1 + \ell_2 + \ell_{\mathrm{in}} + \ell_{\mathrm{out}} = L$) on a circle $S^1_L$ dual to a high-temperature BTZ black hole, global homology of the Ryu--Takayanagi surface requires that the bulk geodesics together with the boundary intervals bound a bulk homology region~\cite{Ben-Ami:2014gsa}. Rather than assigning an independent horizon penalty $S_{\mathrm{BH}} = \frac{\pi c L}{3\beta}$ to every wrapped chord, four noncrossing global homology classes compete at equal time:
+(A) direct disconnected geodesics subtending $\ell_1$ and $\ell_2$;
+(B) connected geodesics subtending $\ell_{\mathrm{in}}$ and $L - \ell_{\mathrm{out}}$;
+(G) geodesics subtending both gaps $\ell_{\mathrm{in}}$ and $\ell_{\mathrm{out}}$ supplemented by one horizon component $+S_{\mathrm{BH}}$; and
+(H) connected geodesics subtending $L - \ell_{\mathrm{in}}$ and $\ell_{\mathrm{out}}$ with \emph{zero} horizon penalty, because the opposite signed windings of the two complementary long arcs around the black hole horizon cancel~\cite{Ben-Ami:2014gsa}. Continuing these four homology classes along fixed lifted characteristics into the post-quench Lorentzian cylinder generates a four-phase structure whose pairwise switching seams each obey the piecewise Stokes law of Appendix~B in the main Letter.
+
+Furthermore, because $S_n^{\mathrm{4pt,cov}}(A_0\cup A_1) + I_n(A_0 : A_1) = S_n^{\mathrm{cov}}(A_0) + S_n^{\mathrm{cov}}(A_1)$ holds identically on the continued sheet, applying the single-endpoint Cauchy operator $\Delta^{\mathrm{rec,(1)}}$ on $\mathcal{D}(p_4; C_0)$ annihilates $S_n^{\mathrm{cov}}(A_0)$ and yields $\Delta^{\mathrm{rec,(1)}}[S_n^{\mathrm{cov}}(A_1)]$. When $A_1 = [x_{1L}, x_{1R}] \subset S^1_L$ stays within a single homology branch throughout $\mathcal{D}(p_4; C_0)$, one recovers $\frac{K_n}{4}\int_{\mathcal{D}(p_4; C_0)} R[g]\,dA_g$ without remainder; if $A_1$ itself crosses the single-interval BTZ horizon-wrapping threshold $d_+ + d_- \approx L$ inside $\mathcal{D}(p_4; C_0)$, then $\Delta^{\mathrm{rec,(1)}}[S_{\mathrm{holo}}^{\mathrm{4pt}} + I_{\mathrm{holo}}] = \frac{c}{24}\int_{\mathcal{D}(p_4; C_0)} R[g]\,dA_g + \mathcal{I}_{\mathrm{marginal}}[S(A_1)]$, isolating the single-interval seam of $A_1$ free of four-point inter-interval cross-ratio effects.
+
+\section{Free Dirac Fermion Light-Cone Plateaus and Explicit Quench Protocols}
+\label{sec:sm-protocols}
+
+For the $c=1$ massless Dirac fermion, expanding Eq.~(10) of the main Letter via the thermal Pl\"ucker identity $1 - \eta^\pm = (s_{41}^\pm s_{32}^\pm)/(s_{31}^\pm s_{42}^\pm)$ expresses $S_n^{\mathrm{4pt,cov}}$ as a sum of six two-point chord logarithms:
+\begin{equation}
+S_n^{\mathrm{4pt,Dirac}} = K_n\sum_{j=1}^{4}\bigl(\sigma(p_j) - \ln a_j\bigr) + K_n\sum_{\chi=\pm}\Bigl(\Log s_{21}^\chi + \Log s_{43}^\chi + \Log s_{41}^\chi + \Log s_{32}^\chi - \Log s_{31}^\chi - \Log s_{42}^\chi\Bigr).
+\label{eq:sm-dirac-chords}
+\end{equation}
+For each cross-slice pair $(j,k) \in \{3,4\}\times\{1,2\}$, the $+i\epsilon_{01}$ shift in $s_{jk}^+$ and $-i\epsilon_{01}$ shift in $s_{jk}^-$ contribute opposite phases $\pm i\pi$ when both $X_j^+ - X_k^+ < 0$ and $X_j^- - X_k^- < 0$ (past light cone, which cannot occur for $t_1 > t_0$), zero phase at spacelike separation, and $-i\pi$ when $X_j^+ - X_k^+ > 0 > X_j^- - X_k^-$ (future causal cone, indicator $T_{jk} = 1$). Summing the signed weights in Eq.~(\ref{eq:sm-dirac-chords}) yields the quantized imaginary plateaus
+\begin{equation}
+\frac{\mathrm{Im}\,S_n^{\mathrm{4pt,Dirac}}}{\pi K_n} = -\bigl(T_{41} + T_{32} - T_{31} - T_{42}\bigr)\cdot(-1) = T_{31} + T_{42} - T_{41} - T_{32} \in \{0, -1, +1, +2\},
+\label{eq:sm-dirac-phase}
+\end{equation}
+where the signed combination can take positive values because $s_{31}$ and $s_{42}$ enter the denominator of $1 - \eta^\pm$.
+
+Finally, we list the explicit smooth post-quench geometries plotted in Figs.~1 and 2 of the main Letter:
+\begin{enumerate}
+\item \textit{Dynamical non-integrable background on the infinite line} [Fig.~1 and Fig.~2(c),(d) Dirac/boson]:
+$\rho(t,x) = \frac{1}{4}\sin(1.3t)e^{-x^2}$ (scaled by $\rho_{\mathrm{amp}} \in \{0, 1, 2.5\}$ in the Weyl-invariance test of Fig.~2(c), where $\beta = 0.5$, $t_0 = 0^+$, $t_1 = 0.022$, $A_0 = [0.01, 0.12]$, $x_{1L} = 0.17$ for spacelike and $0.125$ for timelike, $x_{1R} = 0.28$), $v(t,x) = 1 + \frac{1}{5}\cos(t)\operatorname{sech}x$, and $\bar{v}(t,x) = 1 + \frac{3}{20}\sin(0.8t)\operatorname{sech}(x + 0.2)$, with $a_j = 10^{-3}$.
+\item \textit{Periodic curved cylinder $S^1_L$ ($L = 4$)} [Fig.~2(a),(b),(d) holographic]:
+$\rho(t,x) = \frac{1}{5}\sin(1.1t)\cos(\pi x/2)$, $v(t,x) = 1 - \frac{11}{20}\cos(\pi x/2) + \frac{1}{10}\sin(t)\sin(\pi x/2)$, and $\bar{v}(t,x) = 1 - \frac{1}{2}\cos(\pi x/2) - \frac{2}{25}\cos(t)\sin(\pi x/2)$, with $a_j = 10^{-3}$. Null characteristics $X^\pm(t,x)$ and their spatial Jacobians $\partial_x X^\pm$ are obtained directly by integrating Eq.~(3) of the main Letter from $(t,x)$ back to $t=0^+$.
+\end{enumerate}
+
+\bibliographystyle{apsrev4-2}
+\bibliography{biblio_ZYX_261216}
+
+\end{document}
